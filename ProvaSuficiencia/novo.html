@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Novo Item</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      background: #fff;
+      padding: 20px 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+      max-width: 600px;
+      width: 100%;
+    }
+
+    /* Inputs principais lado a lado */
+    .container > input {
+      padding: 10px 12px;
+      margin: 0 10px 15px 0;
+      font-size: 14px;
+      border: 1.5px solid #ccc;
+      border-radius: 6px;
+      width: calc((100% - 20px) / 3);
+      box-sizing: border-box;
+      transition: border-color 0.3s ease;
+    }
+    .container > input:focus {
+      border-color: #667eea;
+      outline: none;
+      box-shadow: 0 0 8px rgba(102,126,234,0.5);
+    }
+
+    /* Área dos itens adicionados */
+    .itens {
+      margin-top: 20px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      border-radius: 6px;
+      background: #fafafa;
+      min-height: 40px;
+    }
+
+    /* Linha de item: inputs + botão */
+    .item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .item input[type="text"],
+    .item input[type="number"] {
+      font-size: 14px;
+      padding: 10px 12px;
+      border: 1.5px solid #ccc;
+      border-radius: 6px;
+      transition: border-color 0.3s ease;
+      box-sizing: border-box;
+    }
+    .item input[type="text"] {
+      flex: 2;
+    }
+    .item input[type="number"] {
+      flex: 1;
+    }
+    .item input[type="text"]:focus,
+    .item input[type="number"]:focus {
+      border-color: #667eea;
+      outline: none;
+      box-shadow: 0 0 8px rgba(102,126,234,0.5);
+    }
+
+    /* Botão Excluir */
+    .btn-remover {
+      background: #e74c3c;
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .btn-remover:hover {
+      background: #c0392b;
+    }
+
+    /* Botão Adicionar */
+    button#adicionar {
+      margin-top: 10px;
+      padding: 10px 16px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: none;
+      background: #667eea;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button#adicionar:hover {
+      background: #556cd6;
+    }
+  </style>
+  <script src="novo.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <input type="number" name="IdUsuario" placeholder="Id do Usuário" id="id"/>
+    <input type="text" name="Nome" placeholder="Nome" id="nome"/>
+    <input type="text" name="Telefone" placeholder="Telefone" id="telefone"/>
+
+    <div class="itens" aria-live="polite" aria-label="Lista de itens">
+      <!-- Itens adicionados aparecem aqui -->
+    </div>
+    <button id="adicionar" type="button">Adicionar</button>
+    <button id="enviar" onclick="salvar(event)">Enviar</button>
+  </div>
+
+  <script>
+    document.getElementById('adicionar').addEventListener('click', () => {
+      const itensDiv = document.querySelector('.itens');
+
+      const div = document.createElement('div');
+      div.classList.add('item');
+      div.innerHTML = `
+        <input type="number" value="0" name="IdProduto[]" placeholder="Id do Produto" />
+        <input type="text" name="NomeProduto[]" placeholder="Nome Produto" />
+        <input type="number" name="Preco[]" step="0.01" min="0" placeholder="0.00" />
+        <button type="button" class="btn-remover">Excluir</button>
+      `;
+
+      div.querySelector('.btn-remover').onclick = () => div.remove();
+
+      itensDiv.appendChild(div);
+    });
+  </script>
+</body>
+</html>
